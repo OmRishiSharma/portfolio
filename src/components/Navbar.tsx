@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { portfolioData as d } from "@/data/portfolio";
@@ -9,8 +10,8 @@ import { EASE_OUT_EXPO } from "@/lib/motion";
 export const NAV = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
+  { id: "services", label: "Services" },
+  { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ] as const;
@@ -55,16 +56,16 @@ export function Navbar() {
     <>
       <header className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${scrolled || open ? "border-b border-line bg-ink/80 backdrop-blur-md" : "border-b border-transparent"}`}>
         <nav aria-label="Primary" className="container-x flex h-16 items-center justify-between md:h-[4.5rem]">
-          <a href="#home" className="flex items-center gap-2.5 font-bold tracking-tight" onClick={() => setOpen(false)}>
+          <Link href="/#home" className="flex items-center gap-2.5 font-bold tracking-tight" onClick={() => setOpen(false)}>
             <span className="grid h-8 w-8 place-items-center rounded-[6px] border border-teal text-[0.7rem] font-extrabold text-teal">OR</span>
             <span className="hidden text-sm uppercase tracking-[0.2em] xs:inline">{d.brand}</span>
-          </a>
+          </Link>
 
           <ul className="hidden items-center gap-1 md:flex">
             {NAV.slice(1).map((n) => (
               <li key={n.id} className="relative">
                 <a
-                  href={`#${n.id}`}
+                  href={`/#${n.id}`}
                   aria-current={active === n.id ? "location" : undefined}
                   className={`relative block px-3.5 py-2 text-sm transition-colors hover:text-fg ${active === n.id ? "text-fg" : "text-dim"}`}
                 >
@@ -80,9 +81,9 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <div className="hidden md:block">
               <Magnetic strength={0.2}>
-                <a href="/Om-Rishi-Sharma-Resume.pdf" target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-teal px-5 py-2 text-sm font-medium text-teal transition-colors hover:bg-teal hover:text-ink">
-                  Resume <span aria-hidden>↗</span>
-                </a>
+                <Link href="/#contact" className="inline-flex items-center gap-2 rounded-full border border-teal px-5 py-2 text-sm font-medium text-teal transition-colors hover:bg-teal hover:text-ink">
+                  Let&apos;s Talk <span aria-hidden>→</span>
+                </Link>
               </Magnetic>
             </div>
             <button
@@ -114,15 +115,15 @@ export function Navbar() {
             <ul className="space-y-1">
               {NAV.map((n, i) => (
                 <motion.li key={n.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05, duration: 0.6, ease: EASE_OUT_EXPO }}>
-                  <a href={`#${n.id}`} onClick={() => setOpen(false)} className={`flex items-baseline gap-4 py-1.5 text-5xl font-bold tracking-tight ${active === n.id ? "text-teal" : ""}`}>
+                  <a href={`/#${n.id}`} onClick={() => setOpen(false)} className={`flex items-baseline gap-4 py-1.5 text-5xl font-bold tracking-tight ${active === n.id ? "text-teal" : ""}`}>
                     <span className="t-label text-dim">0{i + 1}</span>{n.label}
                   </a>
                 </motion.li>
               ))}
             </ul>
-            <a href="/Om-Rishi-Sharma-Resume.pdf" target="_blank" rel="noopener" className="inline-flex w-fit items-center gap-2 rounded-full border border-teal px-6 py-3 text-teal">
-              Download resume <span aria-hidden>↗</span>
-            </a>
+            <Link href="/#contact" onClick={() => setOpen(false)} className="inline-flex w-fit items-center gap-2 rounded-full border border-teal px-6 py-3 text-teal">
+              Let&apos;s Talk <span aria-hidden>→</span>
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

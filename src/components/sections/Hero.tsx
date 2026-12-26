@@ -47,7 +47,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: DURATION.slow, ease: EASE_OUT_EXPO }}
           >
             <p className="t-h3 max-w-[22ch]">
-              I build the full stack — <span className="font-normal italic text-teal-hi">APIs that hold up</span>, interfaces that feel quick.
+              Turning ideas into <span className="font-normal italic text-teal-hi">digital experiences.</span>
             </p>
           </motion.div>
 
@@ -55,19 +55,21 @@ export function Hero() {
             className="md:col-span-6 md:pl-10"
             initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, duration: DURATION.slow, ease: EASE_OUT_EXPO }}
           >
-            <p className="max-w-[46ch] text-dim">{d.role} in {d.contact.location.split(",")[0]}, building scalable web applications with React, Node.js, Express and MongoDB.</p>
+            <p className="t-label mb-4 text-teal-hi">{d.role}</p>
+            <p className="max-w-[46ch] text-dim">I design and develop modern websites, web applications and custom software that help businesses grow and bring ideas to life.</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Magnetic>
-                <a href="#projects" data-cursor="View" className="inline-flex items-center gap-2 rounded-full bg-teal px-7 py-3.5 font-semibold text-ink transition-colors hover:bg-teal-hi">
-                  See selected work <span aria-hidden>↓</span>
+                <a href="#contact" data-cursor="Start" className="inline-flex items-center gap-2 rounded-full bg-teal px-7 py-3.5 font-semibold text-ink transition-colors hover:bg-teal-hi">
+                  Start a Project <span aria-hidden>→</span>
                 </a>
               </Magnetic>
               <Magnetic>
-                <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 font-semibold transition-colors hover:border-teal hover:text-teal">
-                  Get in touch
+                <a href="#work" className="inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 font-semibold transition-colors hover:border-teal hover:text-teal">
+                  Explore My Work
                 </a>
               </Magnetic>
               <ul className="t-label ml-1 flex items-center gap-5 text-dim">
+                <li><a className="transition-colors hover:text-teal-hi" href="#experience">Hiring?</a></li>
                 <li><a className="transition-colors hover:text-teal-hi" href={d.contact.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a></li>
                 <li><a className="transition-colors hover:text-teal-hi" href={d.contact.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
               </ul>

@@ -15,8 +15,9 @@ import dynamic from "next/dynamic";
 // Below-the-fold sections are still server-rendered (SEO/anchors work) but hydrate from separate chunks.
 const Projects = dynamic(() => import("@/components/sections/Projects").then((m) => m.Projects));
 const Experience = dynamic(() => import("@/components/sections/Experience").then((m) => m.Experience));
-const Capabilities = dynamic(() => import("@/components/sections/Capabilities").then((m) => m.Capabilities));
+const Services = dynamic(() => import("@/components/sections/Services").then((m) => m.Services));
 const Process = dynamic(() => import("@/components/sections/Process").then((m) => m.Process));
+const Testimonials = dynamic(() => import("@/components/sections/Testimonials").then((m) => m.Testimonials));
 const Contact = dynamic(() => import("@/components/sections/Contact").then((m) => m.Contact));
 
 export default function HomePage() {
@@ -30,11 +31,12 @@ export default function HomePage() {
         <Hero />
         <Marquee />
         <About />
-        <Skills />
+        <Services />
         <Projects />
-        <Experience />
-        <Capabilities />
+        <Skills />
         <Process />
+        <Experience />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />
