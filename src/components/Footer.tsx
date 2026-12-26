@@ -1,5 +1,5 @@
+import Link from "next/link";
 import { portfolioData as d } from "@/data/portfolio";
-import { NAV } from "@/components/Navbar";
 
 export function Footer() {
   return (
@@ -11,8 +11,8 @@ export function Footer() {
         </div>
         <nav aria-label="Footer" className="md:col-span-4">
           <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
-            {NAV.map((n) => <li key={n.id}><a className="text-dim transition-colors hover:text-teal-hi" href={`#${n.id}`}>{n.label}</a></li>)}
-            <li><a className="text-dim transition-colors hover:text-teal-hi" href="/Om-Rishi-Sharma-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+            {d.nav.map((n) => <li key={n.id}><a className="text-dim transition-colors hover:text-teal-hi" href={`/#${n.id}`}>{n.label}</a></li>)}
+            <li><a className="text-dim transition-colors hover:text-teal-hi" href="/Om-Rishi-Sharma-Resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
           </ul>
         </nav>
         <ul className="space-y-2 md:col-span-3 md:text-right">
@@ -23,7 +23,7 @@ export function Footer() {
       </div>
       <div className="container-x mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
         <p className="t-label text-dim">© {new Date().getFullYear()} {d.fullName}. All rights reserved.</p>
-        <a href="#home" className="t-label inline-flex items-center gap-2 text-fg transition-colors hover:text-teal-hi">Back to top <span aria-hidden>↑</span></a>
+        <Link href="/#home" className="t-label inline-flex items-center gap-2 text-fg transition-colors hover:text-teal-hi">Back to top <span aria-hidden>↑</span></Link>
       </div>
     </footer>
   );

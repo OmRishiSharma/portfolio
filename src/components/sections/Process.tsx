@@ -7,7 +7,7 @@ import { RevealText } from "@/components/ui/Reveal";
 import { loadAnime, prefersReducedMotion } from "@/lib/anime";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 
-/** Interactive 7-step workflow. Motion swaps the detail; Anime.js drives the progress line. */
+/** Interactive 5-step working process. Motion swaps the detail; Anime.js drives the progress line. */
 export function Process() {
   const [i, setI] = useState(0);
   const fill = useRef<HTMLSpanElement>(null);
@@ -35,13 +35,13 @@ export function Process() {
   return (
     <section aria-labelledby="proc-title" className="bg-ink-2 py-24 md:py-36">
       <div className="container-x">
-        <p className="t-label mb-8 flex items-center gap-3 text-teal"><span>06</span><span aria-hidden className="h-px w-10 bg-current opacity-60" /><span>Workflow</span></p>
-        <h2 id="proc-title" className="t-h2 mb-20 max-w-[14ch]"><RevealText text="How a build moves, start to ship." /></h2>
+        <p className="t-label mb-8 flex items-center gap-3 text-teal"><span>05</span><span aria-hidden className="h-px w-10 bg-current opacity-60" /><span>Working process</span></p>
+        <h2 id="proc-title" className="t-h2 mb-20 max-w-[20ch]"><RevealText text="Five steps from first conversation to launch." /></h2>
 
         <div className="relative">
           <div aria-hidden className="absolute left-0 right-0 top-[0.65rem] h-px bg-line" />
           <span ref={fill} aria-hidden className="absolute left-0 right-0 top-[0.65rem] h-px origin-left bg-teal" style={{ transform: "scaleX(0)" }} />
-          <div role="tablist" aria-label="Development workflow" onKeyDown={onKey} className="relative grid grid-cols-7">
+          <div role="tablist" aria-label="Development workflow" onKeyDown={onKey} className="relative grid"  style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
             {d.process.map((s, k) => (
               <button
                 key={s.step}

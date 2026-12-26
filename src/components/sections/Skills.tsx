@@ -10,7 +10,7 @@ export function Skills() {
   return (
     <section id="skills" className="paper bg-paper py-28 text-ink md:py-44">
       <div className="container-x">
-        <SectionHead index="02" label="Skills" title="The toolbox, by category." tone="paper" />
+        <SectionHead index="04" label="Skills" title="The toolbox, by category." tone="paper" />
         <ul className="border-t border-ink/25">
           {d.skills.map((group, i) => (
             <motion.li

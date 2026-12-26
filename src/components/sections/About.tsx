@@ -9,18 +9,13 @@ export function About() {
       <p className="t-label mb-8 flex items-center gap-3 text-teal"><span>01</span><span aria-hidden className="h-px w-10 bg-current opacity-60" /><span>About</span></p>
 
       <h2 className="t-h2 max-w-[19ch]">
-        <RevealText text="Secure APIs, quick queries, interfaces that never make you wait." />
+        <RevealText text="I build digital solutions that move businesses forward." />
       </h2>
 
       <div className="mt-20 grid gap-16 md:grid-cols-12">
         <Reveal className="md:col-span-5">
-          <p className="text-xl leading-relaxed text-fg md:text-2xl">
-            I&apos;m a MERN stack developer based in {d.contact.location.split(",")[0]}, finishing a B.Tech at {d.education[0].institution}.
-          </p>
-          <p className="mt-6 text-dim">{d.summary}</p>
-          <p className="mt-6 text-dim">
-            Underneath the frameworks I lean on data structures, algorithms and OOP, which is why I reach for the right schema and the right query before the next library.
-          </p>
+          <p className="text-xl leading-relaxed text-fg md:text-2xl">{d.intro}</p>
+          {d.about.paragraphs.map((p) => <p key={p} className="mt-6 text-dim">{p}</p>)}
         </Reveal>
 
         <Reveal delay={0.1} className="md:col-span-6 md:col-start-7">

@@ -13,7 +13,7 @@ export function Experience() {
 
   return (
     <section id="experience" className="container-x py-24 md:py-36">
-      <SectionHead index="04" label="Experience" title="Where I've shipped." />
+      <SectionHead index="06" label="Experience" title="Where I've shipped." />
       <ul ref={ref} className="relative space-y-24 pl-8 md:pl-16">
         <span aria-hidden className="absolute bottom-0 left-0 top-0 w-px bg-line" />
         <motion.span aria-hidden className="absolute bottom-0 left-0 top-0 w-px origin-top bg-teal" style={{ scaleY }} />
@@ -42,6 +42,18 @@ export function Experience() {
           </li>
         ))}
       </ul>
+
+      <div className="mt-24 grid gap-8 border-t border-line pt-10 md:grid-cols-12">
+        <p className="t-label text-dim md:col-span-3">For recruiters</p>
+        <div className="md:col-span-9">
+          <p className="max-w-[52ch] text-lg text-dim">Education and certifications are listed under <a href="#about" className="text-fg underline decoration-teal underline-offset-4 hover:text-teal-hi">About</a>. Here are my résumé and profiles.</p>
+          <ul className="mt-6 flex flex-wrap gap-3">
+            {[{ l: "Résumé (PDF)", h: d.resumeUrl }, { l: "GitHub", h: d.contact.githubUrl }, { l: "LinkedIn", h: d.contact.linkedinUrl }].map((x) => (
+              <li key={x.l}><a href={x.h} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-teal px-5 py-2.5 text-sm font-medium text-teal transition-colors hover:bg-teal hover:text-ink">{x.l} <span aria-hidden>↗</span><span className="sr-only"> (opens in a new tab)</span></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
-import { portfolioData } from "@/data/portfolio";
+import { getSiteUrl } from "@/lib/site";
+import { caseStudyProjects } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: portfolioData.siteUrl, changeFrequency: "monthly", priority: 1 }];
+  const base = getSiteUrl();
+  return [
+    { url: base, changeFrequency: "monthly", priority: 1 },
+    ...caseStudyProjects.map((p) => ({ url: `${base}/work/${p.slug}`, changeFrequency: "yearly" as const, priority: 0.7 })),
+  ];
 }

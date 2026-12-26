@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { portfolioData as d } from "@/data/portfolio";
+import { getSiteUrl } from "@/lib/site";
 
 // Self-hosted variable fonts (Fontsource files) served through next/font: preloaded, font-display: swap,
 // with an automatically size-adjusted fallback so the swap causes no layout shift.
@@ -21,39 +22,49 @@ const jetbrains = localFont({
   fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
 });
 
-const title = `${d.fullName} — ${d.role} (MERN)`;
+const siteUrl = getSiteUrl();
+const title = `${d.fullName} | ${d.role}`;
 const description =
-  "Om Rishi Sharma is a MERN stack developer from Jaipur building scalable full-stack web apps with React, Next.js, Node.js, Express, MongoDB and Socket.io.";
+  "Om Rishi Sharma builds modern websites, e-commerce stores, web applications and custom business software. Based in Jaipur and available for remote projects.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(d.siteUrl),
-  title,
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: `%s | ${d.fullName}` },
   description,
   alternates: { canonical: "/" },
   authors: [{ name: d.fullName, url: d.contact.githubUrl }],
-  keywords: ["Om Rishi Sharma", "MERN stack developer", "full stack developer", "React", "Next.js", "Node.js", "MongoDB", "Jaipur"],
+  keywords: ["Om Rishi Sharma", "web developer Jaipur", "website development", "web application developer", "Shopify developer", "MERN stack", "custom software"],
   openGraph: { type: "website", url: "/", title, description, siteName: d.fullName, locale: "en_IN" },
   twitter: { card: "summary_large_image", title, description },
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0b0f1a",
-  width: "device-width",
-  initialScale: 1,
-};
+export const viewport: Viewport = { themeColor: "#0b0f1a", width: "device-width", initialScale: 1 };
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: d.fullName,
-  jobTitle: d.role,
-  url: d.siteUrl,
-  email: `mailto:${d.contact.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "Jaipur", addressCountry: "IN" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: d.education[0].institution },
-  sameAs: [d.contact.githubUrl, d.contact.linkedinUrl],
-  knowsAbout: ["React", "Next.js", "Node.js", "Express.js", "MongoDB", "MySQL", "REST APIs", "Socket.io"],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: d.fullName,
+      jobTitle: d.role,
+      url: siteUrl,
+      address: { "@type": "PostalAddress", addressLocality: "Jaipur", addressCountry: "IN" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: d.education[0].institution },
+      sameAs: [d.contact.githubUrl, d.contact.linkedinUrl],
+      knowsAbout: ["Web development", "React", "Next.js", "Node.js", "MongoDB", "Shopify", "Technical SEO"],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteUrl}/#service`,
+      name: `${d.fullName} — Web & Software Development`,
+      url: siteUrl,
+      founder: { "@id": `${siteUrl}/#person` },
+      address: { "@type": "PostalAddress", addressLocality: "Jaipur", addressCountry: "IN" },
+      makesOffer: d.services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.tagline } })),
+    },
+  ],
 };
 
 // Runs before first paint: decides whether the once-per-session preloader plays.
@@ -64,7 +75,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${bricolage.variable} ${jetbrains.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: preloadFlag }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </head>
       <body>{children}</body>
     </html>
