@@ -1,0 +1,94 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 3798 >> stream
+BT
+/F2 18 Tf
+1 0 0 1 46 755.0 Tm (OM RISHI SHARMA) Tj
+/F1 9.5 Tf
+1 0 0 1 46 731.8 Tm (+91-8619510998  |  omrishisharma2@gmail.com  |  linkedin.com/in/om-rishi-sharma  |  github.com/OmRishiSharma) Tj
+/F2 11 Tf
+1 0 0 1 46 709.1 Tm (PROFESSIONAL SUMMARY) Tj
+/F1 9.5 Tf
+1 0 0 1 46 692.9 Tm (MERN Stack Developer with experience in building scalable full-stack web applications using React, Node.js, Express,) Tj
+/F1 9.5 Tf
+1 0 0 1 46 678.2 Tm (and MongoDB. Skilled in RESTful API development, JWT authentication, and database optimization. Strong foundation) Tj
+/F1 9.5 Tf
+1 0 0 1 46 663.5 Tm (in data structures, algorithms, and object-oriented programming. Seeking software engineering or full-stack roles.) Tj
+/F2 11 Tf
+1 0 0 1 46 642.8 Tm (EDUCATION) Tj
+/F2 9.5 Tf
+1 0 0 1 46 626.6 Tm (Poornima College of Engineering ? Jaipur, India \(Nov. 2022 - Jun. 2026\)) Tj
+/F1 9.5 Tf
+1 0 0 1 46 611.9 Tm (Bachelor of Technology) Tj
+/F2 9.5 Tf
+1 0 0 1 46 597.2 Tm (St Anselms Sr Sec School ? Alwar, India \(Apr. 2012 - Apr. 2022\)) Tj
+/F1 9.5 Tf
+1 0 0 1 46 582.5 Tm (Senior Secondary \(Class 12\)) Tj
+/F2 11 Tf
+1 0 0 1 46 561.8 Tm (EXPERIENCE) Tj
+/F2 9.5 Tf
+1 0 0 1 46 545.6 Tm (MERN Stack Developer | REGex Software ? Jaipur \(06/2024 - 07/2024\)) Tj
+/F1 9.2 Tf
+1 0 0 1 46 530.9 Tm (- Developed a full-stack e-commerce website using MongoDB, Express.js, React, and Node.js.) Tj
+/F1 9.2 Tf
+1 0 0 1 46 516.5 Tm (- Implemented core features including product listing, shopping cart, and checkout functionality.) Tj
+/F1 9.2 Tf
+1 0 0 1 46 502.1 Tm (- Integrated RESTful APIs for seamless front-end and back-end communication.) Tj
+/F1 9.2 Tf
+1 0 0 1 46 487.7 Tm (- Improved website performance and user experience through optimized rendering and database queries.) Tj
+/F2 11 Tf
+1 0 0 1 46 467.3 Tm (PROJECTS) Tj
+/F2 9.5 Tf
+1 0 0 1 46 451.1 Tm (ShopSphere - Online E-Commerce Web Application | React, Node.js, Express.js, MongoDB) Tj
+/F1 9.2 Tf
+1 0 0 1 46 436.4 Tm (- Built a full-stack e-commerce platform with dynamic product listings, shopping cart, and secure checkout flow.) Tj
+/F1 9.2 Tf
+1 0 0 1 46 422.0 Tm (- Implemented JWT-based user authentication to protect APIs and user data; optimized database queries.) Tj
+/F2 9.5 Tf
+1 0 0 1 46 407.6 Tm (Senior-Junior Connect | React, Node.js, Express.js, MongoDB, JWT, Socket.io) Tj
+/F1 9.2 Tf
+1 0 0 1 46 392.9 Tm (- Developed a full-stack mentorship platform connecting junior and senior college students with JWT roles.) Tj
+/F1 9.2 Tf
+1 0 0 1 46 378.5 Tm (- Built real-time one-on-one and group chat using Socket.io, discussion boards, and protected REST APIs.) Tj
+/F2 9.5 Tf
+1 0 0 1 46 364.1 Tm (Wanderlust - Full-Stack Vacation Rental Web Application | Node.js, Express.js, MongoDB, EJS, Joi) Tj
+/F1 9.2 Tf
+1 0 0 1 46 349.4 Tm (- Built a vacation rental marketplace with Passport.js auth, Mongoose cascade-delete, and Joi validation.) Tj
+/F2 11 Tf
+1 0 0 1 46 329.0 Tm (TECHNICAL SKILLS) Tj
+/F1 9.2 Tf
+1 0 0 1 46 312.8 Tm (Languages: C/C++, Java, HTML, CSS, JavaScript, TypeScript) Tj
+/F1 9.2 Tf
+1 0 0 1 46 298.4 Tm (Frameworks & Libraries: React, Next.js, Node.js, Express.js, Three.js, GSAP) Tj
+/F1 9.2 Tf
+1 0 0 1 46 284.0 Tm (Databases & Tools: MongoDB, MySQL, Git, GitHub, VS Code, Postman) Tj
+/F1 9.2 Tf
+1 0 0 1 46 269.6 Tm (Concepts: OOPS, DBMS, REST APIs, JWT Authentication, DSA, Technical & On-Page SEO) Tj
+/F2 11 Tf
+1 0 0 1 46 249.2 Tm (ACHIEVEMENTS & CERTIFICATIONS) Tj
+/F1 9.2 Tf
+1 0 0 1 46 233.0 Tm (- Solved 200+ DSA problems on LeetCode and GeeksforGeeks.) Tj
+/F1 9.2 Tf
+1 0 0 1 46 218.6 Tm (- Completed Data Structures & Algorithms \(Java\) and Full-Stack Web Development \(MERN\) by Apna College.) Tj
+/F1 9.2 Tf
+1 0 0 1 46 204.2 Tm (- Won 1st Prize in RTU Inter-College Football Tournament, representing Poornima College of Engineering.) Tj
+ET
+endstream
+endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000004101 00000 n 
+0000004171 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+4246
+%%EOF
