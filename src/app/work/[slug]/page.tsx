@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getSiteUrl } from "@/lib/site";
 import { caseStudyProjects, getProject } from "@/data/projects";
 import { MotionRoot } from "@/components/MotionRoot";
 import { Navbar } from "@/components/Navbar";
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = getProject(slug);
   if (!p || !p.caseStudy) return {};
-  const title = `${p.name} case study`;
+  const title = `${p.name} case study: ${p.category}`;
   return {
     title,
     description: p.caseStudy.overview,
@@ -46,9 +47,33 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const c = p.caseStudy;
   const next = caseStudyProjects[(caseStudyProjects.findIndex((x) => x.slug === p.slug) + 1) % caseStudyProjects.length];
   const concept = p.kind === "Concept project";
+  const base = getSiteUrl();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: base },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${base}/#work` },
+          { "@type": "ListItem", position: 3, name: p.name, item: `${base}/work/${p.slug}` },
+        ],
+      },
+      {
+        "@type": "Article",
+        headline: `${p.name} case study: ${p.category}`,
+        description: c.overview,
+        url: `${base}/work/${p.slug}`,
+        image: `${base}${p.cover.src}`,
+        author: { "@type": "Person", name: "Om Rishi Sharma", url: base },
+        inLanguage: "en-IN",
+      },
+    ],
+  };
 
   return (
     <MotionRoot>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <a href="#main" className="sr-only z-[110] rounded bg-teal px-4 py-2 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
       <Navbar />
       <ScrollProgress />

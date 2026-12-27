@@ -207,7 +207,32 @@ export const projects: Project[] = [
     liveLabel: "Visit store",
     repoUrl: null,
     linkNote: "Client project. Design, products and branding belong to the client; my part was set-up and launch work.",
-    caseStudy: null,
+    caseStudy: {
+      overview:
+        "The Tea Trail is an online store for a Kangra Valley loose-leaf tea brand. I worked on the Shopify set-up, connecting the store to its own domain and coordinating the payment-gateway integration for the client.",
+      problem:
+        "A small tea brand needed to sell online under its own web address, with a storefront it could manage itself and a way for customers to pay online.",
+      objectives: [
+        "Get the store running on Shopify with the client's products.",
+        "Serve the store from the brand's own domain rather than a default Shopify address.",
+        "Have online payments working so customers can complete an order.",
+      ],
+      solution:
+        "The store runs on Shopify, so the client can manage products and orders without touching code. I set up the store, pointed the custom domain at it and worked with the client and the payment provider to get the gateway connected.",
+      contribution:
+        "Shopify store set-up, domain configuration and coordination of the payment-gateway integration. Branding, product range, photography and ownership of the store belong to the client.",
+      features: [
+        "Shopify storefront for loose-leaf teas",
+        "Custom domain connected to the store",
+        "Online payment gateway connected for checkout",
+        "Store content and products managed by the client in Shopify",
+      ],
+      challenges: [
+        { title: "Custom domain", text: "Moving a store from its default Shopify address to the brand's own domain means getting the DNS records right so the store resolves reliably and securely." },
+        { title: "Payments with a third party", text: "The gateway is set up with the payment provider and the client's business details, so the work involved coordinating between the client and the provider." },
+      ],
+      note: "This is a client project. The store, brand and content belong to the client, and I make no claims about its sales or traffic.",
+    },
   },
 ];
 

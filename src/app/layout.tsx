@@ -23,9 +23,9 @@ const jetbrains = localFont({
 });
 
 const siteUrl = getSiteUrl();
-const title = `${d.fullName} | ${d.role}`;
+const title = `${d.fullName} | Web & Software Developer in Jaipur`;
 const description =
-  "Om Rishi Sharma builds modern websites, e-commerce stores, web applications and custom business software. Based in Jaipur and available for remote projects.";
+  "Om Rishi Sharma (OM RISHI) is a Jaipur-based freelance web and software developer building business websites, Shopify and e-commerce stores, web applications and custom business software. Available for projects in India and remotely.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/" },
   authors: [{ name: d.fullName, url: d.contact.githubUrl }],
-  keywords: ["Om Rishi Sharma", "web developer Jaipur", "website development", "web application developer", "Shopify developer", "MERN stack", "custom software"],
+  keywords: ["Om Rishi Sharma", "OM RISHI", "freelance web developer Jaipur", "website development", "web application developer", "Shopify developer", "MERN stack", "custom business software"],
   openGraph: { type: "website", url: "/", title, description, siteName: d.fullName, locale: "en_IN" },
   twitter: { card: "summary_large_image", title, description },
   robots: { index: true, follow: true },
@@ -48,6 +48,7 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${siteUrl}/#person`,
       name: d.fullName,
+      alternateName: d.brand,
       jobTitle: d.role,
       url: siteUrl,
       address: { "@type": "PostalAddress", addressLocality: "Jaipur", addressCountry: "IN" },
@@ -56,10 +57,21 @@ const jsonLd = {
       knowsAbout: ["Web development", "React", "Next.js", "Node.js", "MongoDB", "Shopify", "Technical SEO"],
     },
     {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: d.brand,
+      alternateName: d.fullName,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+    {
       "@type": "ProfessionalService",
       "@id": `${siteUrl}/#service`,
-      name: `${d.fullName} — Web & Software Development`,
+      name: `${d.brand} — Web & Software Development`,
+      description: "Freelance website, e-commerce, web application and custom business software development by Om Rishi Sharma.",
       url: siteUrl,
+      areaServed: [{ "@type": "City", name: "Jaipur" }, { "@type": "Country", name: "India" }],
       founder: { "@id": `${siteUrl}/#person` },
       address: { "@type": "PostalAddress", addressLocality: "Jaipur", addressCountry: "IN" },
       makesOffer: d.services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.tagline } })),
